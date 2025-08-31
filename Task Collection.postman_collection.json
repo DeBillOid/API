@@ -1,0 +1,391 @@
+{
+	"info": {
+		"_postman_id": "f23afaad-1b87-4de1-9c6c-11b2d9276f12",
+		"name": "Task Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47956425",
+		"_collection_link": "https://bogdan-sivitskii-s-team.postman.co/workspace/Team-Workspace~edad6af6-b0ff-4ba1-85c0-74ac0cfc81fc/collection/47956425-f23afaad-1b87-4de1-9c6c-11b2d9276f12?action=share&source=collection_link&creator=47956425"
+	},
+	"item": [
+		{
+			"name": "1) Autorization test1 +8)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "test1@test.test",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "qwerty123",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/auth/access_token",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"auth",
+						"access_token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "4) Autorization test2",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "username",
+							"value": "test1@test.test",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "qwerty123",
+							"type": "text"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/auth/access_token",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"auth",
+						"access_token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "2) New task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer ODcxNzMwODZjOWVjMWJiYzFiNDlkMmE4NjY4NGQyNTkzYmZlM2E3YWYxYjY3OWI3ZjRjM2RhNDFiZTk2NDhhMQ",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"contentType\": \"Task\",\n    \"name\": \"Погреть пиццу\",\n    \"responsible\": {\n        \"contentType\": \"Employee\",\n        \"id\": \"1000005\"\n    },\n    \"isUrgent\": false,\n    \"isTemplate\": false\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/task",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"task"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "3) Task update",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer Nzc3YjM0NjEwZWU5ZDUzNmIxMzllMWEwMjE5NDBkOWE1OTZkMGI4N2Q1NDNjMjFkYzRmMWNmZjMxZjg3NDRmMw",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "   {\n    \"id\": 1000005,\n    \"subject\": \"Очень хочется пиццы, ничего с собой поделать не могу. Сам не могу ее погреть, можешь мне помочь?\"\n} ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/task/1000005",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"task",
+						"1000005"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Task search",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer Nzc3YjM0NjEwZWU5ZDUzNmIxMzllMWEwMjE5NDBkOWE1OTZkMGI4N2Q1NDNjMjFkYzRmMWNmZjMxZjg3NDRmMw",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/task/1000005",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"task",
+						"1000005"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete task",
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer OTE0ZTZiZTc5ZjY5MjRkM2IyOGJkZGRhNzNlNzUzNTVlMTlkNjFiYjQ2MzU0ODYwMmEzMmI0NTgzYmExOWZmZQ",
+						"type": "text"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/task/1000005",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"task",
+						"1000005"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "5) Accept task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer MjRlMGQ3NzJiNjdkNDg5OGE0MTc1YTRhZGIzYzU0NTAxZjI0YzIzY2YyNDg2MDllMDMyMWIzYzBiYzQxMDkxZA",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\"action\": \"act_accept_task\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/task/1000005/doAction",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"task",
+						"1000005",
+						"doAction"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "9) Accept completed task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer MjRlMGQ3NzJiNjdkNDg5OGE0MTc1YTRhZGIzYzU0NTAxZjI0YzIzY2YyNDg2MDllMDMyMWIzYzBiYzQxMDkxZA",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\"action\": \"act_accept_task\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/task/1000005/doAction",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"task",
+						"1000005",
+						"doAction"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "6) Finish task",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer MjRlMGQ3NzJiNjdkNDg5OGE0MTc1YTRhZGIzYzU0NTAxZjI0YzIzY2YyNDg2MDllMDMyMWIzYzBiYzQxMDkxZA",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\"action\": \"act_accept_task\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/task/1000005/doAction",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"task",
+						"1000005",
+						"doAction"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "7) Comment",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer MjRlMGQ3NzJiNjdkNDg5OGE0MTc1YTRhZGIzYzU0NTAxZjI0YzIzY2YyNDg2MDllMDMyMWIzYzBiYzQxMDkxZA",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"contentType\": \"CommentCreateActionRequest\",\n    \"comment\": {\n        \"contentType\": \"Comment\",\n        \"content\": \"погрей мне пиццу, лентяй\"\n        }}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://mp83645676.megaplan.ru/api/v3/task/1000005/comments",
+					"protocol": "https",
+					"host": [
+						"mp83645676",
+						"megaplan",
+						"ru"
+					],
+					"path": [
+						"api",
+						"v3",
+						"task",
+						"1000005",
+						"comments"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
